@@ -1,0 +1,140 @@
+/* 1. Node States */
+.node-running {
+  border: 2px solid #3b82f6 !important;
+  background-color: #eff6ff !important;
+  animation: pulse-blue 1.5s infinite ease-in-out;
+  transition: background-color 0.2s, border-color 0.2s !important;
+}
+
+.node-waiting {
+  border: 2px solid rgb(233, 211, 13) !important;
+  background-color: #fffbeb !important;
+  animation: pulse-yellow 1.5s infinite ease-in-out;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.node-finished {
+  border: 2px solid #22c55e !important;
+  background-color: #f0fdf4 !important;
+  transition: background-color 0.5s, border-color 0.5s !important;
+}
+
+/* 3. Edge States */
+.edge-running path {
+  stroke: #3b82f6 !important;
+  stroke-width: 3;
+  stroke-dasharray: 5;
+  animation: dashdraw 0.4s linear infinite;
+}
+
+.edge-finished path {
+  stroke: #22c55e !important;
+  stroke-width: 2;
+  transition: stroke 0.5s ease;
+}
+.edge-waiting path {
+  stroke: #bebebe !important;
+  stroke-width: 3;
+  stroke-dasharray: 5;
+  opacity: 0.8;
+  animation: dashdraw 0.4s linear infinite;
+}
+
+/* Force-disable animations/transitions when dragging */
+.react-flow__node.dragging {
+  transition: none !important;
+  animation: none !important;
+}
+
+.react-flow__edge.reconnecting path {
+  stroke: #4267b8 !important;
+  stroke-dasharray: 5;
+  stroke-width: 3;
+  opacity: 0.6;
+}
+
+@keyframes pulse-blue {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes pulse-yellow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(233, 211, 13, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(233, 211, 13, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(233, 211, 13, 0);
+  }
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 4. Panel UI */
+.btn-panel {
+  display: flex;
+  gap: 12px;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-add {
+  background: white;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-add:hover {
+  background-color: #e0f1ff !important;
+  border-color: #eff6ff;
+  color: #4267b8 !important;
+}
+
+.btn-run {
+  background: #4267b8;
+  color: white;
+  border: none;
+}
+
+.btn-run:hover:not(:disabled) {
+  background-color: #5586ee;
+  box-shadow: 0 4px 6px -1px rgba(66, 103, 184, 0.3);
+}
+
+.btn-run:disabled {
+  background: #95a6bd;
+  cursor: not-allowed;
+}
